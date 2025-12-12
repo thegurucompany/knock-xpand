@@ -9,7 +9,7 @@ module Knock
     def initialize(payload: {}, token: nil, verify_options: {}, entity_class_name: nil)
       @entity_class_name = entity_class_name
       if token.present?
-        @payload, _ = JWT.decode token.to_s, decode_key, true, options.merge(verify_options)
+        @payload, _ = JWT.decode token.to_s, decode_key, options.merge(verify_options)
         @token = token
       else
         @payload = claims.merge(payload)
